@@ -1,0 +1,90 @@
+{
+  "info": {
+    "_postman_id": "fabrick-asteroids-collection-id-placeholder",
+    "name": "Fabrick Asteroids API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Coleção para testar o endpoint de caminhos de asteroides da aplicação Spring Boot (Fabrick Interview Exercise - Task 1)."
+  },
+  "item": [
+    {
+      "name": "Get asteroid paths (default dates)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/fabrick/v1.0/asteroids/{{asteroidId}}/paths",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "fabrick",
+            "v1.0",
+            "asteroids",
+            "{{asteroidId}}",
+            "paths"
+          ]
+        },
+        "description": "Obtém o caminho de um asteroide usando o intervalo padrão (now-100 anos até now). Substitua {{asteroidId}} pelo SPK-ID do asteroide (NeoWs Lookup)."
+      }
+    },
+    {
+      "name": "Get asteroid paths (with fromDate/toDate)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/fabrick/v1.0/asteroids/{{asteroidId}}/paths?fromDate={{fromDate}}&toDate={{toDate}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "fabrick",
+            "v1.0",
+            "asteroids",
+            "{{asteroidId}}",
+            "paths"
+          ],
+          "query": [
+            {
+              "key": "fromDate",
+              "value": "{{fromDate}}",
+              "description": "Data inicial (YYYY-MM-DD). Ex: 1900-01-01"
+            },
+            {
+              "key": "toDate",
+              "value": "{{toDate}}",
+              "description": "Data final (YYYY-MM-DD). Ex: 2025-01-01"
+            }
+          ]
+        },
+        "description": "Obtém o caminho de um asteroide em um intervalo explícito de datas."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string",
+      "description": "Base URL da aplicação Spring Boot rodando localmente."
+    },
+    {
+      "key": "asteroidId",
+      "value": "3542519",
+      "type": "string",
+      "description": "Exemplo de SPK-ID de um asteroide (você pode alterar para qualquer ID válido do NeoWs Lookup)."
+    },
+    {
+      "key": "fromDate",
+      "value": "1900-01-01",
+      "type": "string"
+    },
+    {
+      "key": "toDate",
+      "value": "2025-01-01",
+      "type": "string"
+    }
+  ]
+}
