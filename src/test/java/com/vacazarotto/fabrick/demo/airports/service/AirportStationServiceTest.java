@@ -27,22 +27,19 @@ public class AirportStationServiceTest {
 
     @Test
     void findsStationsAroundAirport() {
+        // Mock airport info as a flat AwcAirportInfoResponse (METAR-like)
         AwcAirportInfoResponse airportResp = new AwcAirportInfoResponse();
-        AwcAirportInfoResponse.AwcAirportFeature airportFeature = new AwcAirportInfoResponse.AwcAirportFeature();
-        AwcAirportInfoResponse.Geometry geom = new AwcAirportInfoResponse.Geometry();
-        geom.setCoordinates(new double[]{-104.6732, 39.8617});
-        AwcAirportInfoResponse.Properties props = new AwcAirportInfoResponse.Properties();
-        props.setName("DENVER/DENVER_INTL");
-        props.setState("CO");
-        props.setCountry("US");
-        props.setElevation(1656.6);
-        airportFeature.setId("KDEN");
-        airportFeature.setGeometry(geom);
-        airportFeature.setProperties(props);
-        airportResp.setFeatures(List.of(airportFeature));
+        airportResp.setIcaoId("KDEN");
+        airportResp.setName("DENVER/DENVER_INTL");
+        airportResp.setState("CO");
+        airportResp.setCountry("US");
+        airportResp.setLatitude(39.8617);
+        airportResp.setLongitude(-104.6732);
+        airportResp.setElevation(1656.6);
 
         when(awcClient.getAirportByIcao(eq("KDEN"))).thenReturn(Mono.just(airportResp));
 
+        // Mock station info in bbox as GeoJSON AwcStationInfoResponse
         AwcStationInfoResponse stationsResp = new AwcStationInfoResponse();
         AwcStationInfoResponse.AwcStationFeature stFeature = new AwcStationInfoResponse.AwcStationFeature();
         AwcStationInfoResponse.Geometry stGeom = new AwcStationInfoResponse.Geometry();
