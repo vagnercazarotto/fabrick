@@ -3,7 +3,7 @@
     "_postman_id": "fabrick-asteroids-collection-id-placeholder",
     "name": "Fabrick Asteroids API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Coleção para testar o endpoint de caminhos de asteroides da aplicação Spring Boot (Fabrick Interview Exercise - Task 1)."
+    "description": "Collection to test the asteroid paths and airports/stations proximity endpoints of the Spring Boot WebFlux application (Fabrick Interview Exercise)."
   },
   "item": [
     {
@@ -25,7 +25,7 @@
             "paths"
           ]
         },
-        "description": "Obtém o caminho de um asteroide usando o intervalo padrão (now-100 anos até now). Substitua {{asteroidId}} pelo SPK-ID do asteroide (NeoWs Lookup)."
+        "description": "Gets the aggregated path of an asteroid using the default date range (now-100 years to now). Replace {{asteroidId}} with the asteroid SPK-ID (NeoWs Lookup)."
       }
     },
     {
@@ -50,16 +50,74 @@
             {
               "key": "fromDate",
               "value": "{{fromDate}}",
-              "description": "Data inicial (YYYY-MM-DD). Ex: 1900-01-01"
+              "description": "Start date (YYYY-MM-DD)."
             },
             {
               "key": "toDate",
               "value": "{{toDate}}",
-              "description": "Data final (YYYY-MM-DD). Ex: 2025-01-01"
+              "description": "End date (YYYY-MM-DD)."
             }
           ]
         },
-        "description": "Obtém o caminho de um asteroide em um intervalo explícito de datas."
+        "description": "Gets the aggregated path of an asteroid within an explicit date range."
+      }
+    },
+    {
+      "name": "Get stations by airport (closestBy)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/fabrick/v1.0/airports/{{airportId}}/stations?closestBy={{closestBy}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "fabrick",
+            "v1.0",
+            "airports",
+            "{{airportId}}",
+            "stations"
+          ],
+          "query": [
+            {
+              "key": "closestBy",
+              "value": "{{closestBy}}",
+              "description": "Bounding box modifier (degrees). Default is 0.0."
+            }
+          ]
+        },
+        "description": "Given an airport ICAO code, returns the closest observation stations within the bounding box defined by closestBy."
+      }
+    },
+    {
+      "name": "Get airports by station (closestBy)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/fabrick/v1.0/stations/{{stationId}}/airports?closestBy={{closestBy}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "fabrick",
+            "v1.0",
+            "stations",
+            "{{stationId}}",
+            "airports"
+          ],
+          "query": [
+            {
+              "key": "closestBy",
+              "value": "{{closestBy}}",
+              "description": "Bounding box modifier (degrees). Default is 0.0."
+            }
+          ]
+        },
+        "description": "Given a station ICAO code, returns the closest airports within the bounding box defined by closestBy."
       }
     }
   ],
@@ -68,23 +126,43 @@
       "key": "baseUrl",
       "value": "http://localhost:8080",
       "type": "string",
-      "description": "Base URL da aplicação Spring Boot rodando localmente."
+      "description": "Base URL of the Spring Boot application running locally."
     },
     {
       "key": "asteroidId",
       "value": "3542519",
       "type": "string",
-      "description": "Exemplo de SPK-ID de um asteroide (você pode alterar para qualquer ID válido do NeoWs Lookup)."
+      "description": "Example asteroid SPK-ID (you can change it to any valid NeoWs Lookup id)."
     },
     {
       "key": "fromDate",
       "value": "1900-01-01",
-      "type": "string"
+      "type": "string",
+      "description": "Default fromDate example for asteroid paths."
     },
     {
       "key": "toDate",
       "value": "2025-01-01",
-      "type": "string"
+      "type": "string",
+      "description": "Default toDate example for asteroid paths."
+    },
+    {
+      "key": "airportId",
+      "value": "KDEN",
+      "type": "string",
+      "description": "Example ICAO airport code used in airports/stations endpoints."
+    },
+    {
+      "key": "stationId",
+      "value": "KAFF",
+      "type": "string",
+      "description": "Example ICAO station code used in airports/stations endpoints."
+    },
+    {
+      "key": "closestBy",
+      "value": "1.0",
+      "type": "string",
+      "description": "Default bounding box modifier for proximity searches."
     }
   ]
 }
