@@ -7,7 +7,6 @@ import com.vacazarotto.fabrick.demo.airports.awc.AwcClient;
 import com.vacazarotto.fabrick.demo.airports.awc.AwcStationInfoResponse;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
 
 @Service
 public class AirportStationService {
@@ -22,20 +21,19 @@ public class AirportStationService {
         double radius = Math.max(0.0, closestBy);
         return awcClient.getAirportByIcao(airportId)
                 .flatMapMany(resp -> {
-                    AwcAirportInfoResponse.AwcAirportFeature feature = resp.getFeatures()
-                            .stream()
-                            .findFirst()
-                            .orElseThrow(() -> new IllegalStateException("Airport not found: " + airportId));
+                    if (resp.getLatitude() == null || resp.getLongitude() == null) {
+                        throw new AirportNotFoundException("Airport not found: " + airportId);
+                    }
 
-                    double[] coords = feature.getGeometry().getCoordinates(); // [lon, lat]
-                    double lon = coords[0];
-                    double lat = coords[1];
+                    double lat = resp.getLatitude();
+                    double lon = resp.getLongitude();
 
                     double minLat = lat - radius;
                     double maxLat = lat + radius;
                     double minLon = lon - radius;
                     double maxLon = lon + radius;
 
+                    // getStationsInBbox returns a Mono<AwcStationInfoResponse> which contains features
                     return awcClient.getStationsInBbox(minLat, minLon, maxLat, maxLon)
                             .flatMapMany(stResp -> Flux.fromIterable(stResp.getFeatures()))
                             .map(this::toStationResponse);
@@ -49,7 +47,7 @@ public class AirportStationService {
                     AwcStationInfoResponse.AwcStationFeature feature = resp.getFeatures()
                             .stream()
                             .findFirst()
-                            .orElseThrow(() -> new IllegalStateException("Station not found: " + stationId));
+                            .orElseThrow(() -> new StationNotFoundException("Station not found: " + stationId));
 
                     double[] coords = feature.getGeometry().getCoordinates(); // [lon, lat]
                     double lon = coords[0];
@@ -61,7 +59,6 @@ public class AirportStationService {
                     double maxLon = lon + radius;
 
                     return awcClient.getAirportsInBbox(minLat, minLon, maxLat, maxLon)
-                            .flatMapMany(apResp -> Flux.fromIterable(apResp.getFeatures()))
                             .map(this::toAirportResponse);
                 });
     }
@@ -83,20 +80,18 @@ public class AirportStationService {
         );
     }
 
-    private AirportResponse toAirportResponse(AwcAirportInfoResponse.AwcAirportFeature feature) {
-        double[] coords = feature.getGeometry().getCoordinates();
-        double lon = coords[0];
-        double lat = coords[1];
-        AwcAirportInfoResponse.Properties p = feature.getProperties();
+    private AirportResponse toAirportResponse(AwcAirportInfoResponse airport) {
+        Double lat = airport.getLatitude();
+        Double lon = airport.getLongitude();
 
         return new AirportResponse(
-                feature.getId(),
-                p.getName(),
-                p.getState(),
-                p.getCountry(),
-                lat,
-                lon,
-                p.getElevation() != null ? p.getElevation() : 0.0
+                airport.getIcaoId(),
+                airport.getName(),
+                airport.getState(),
+                airport.getCountry(),
+                lat != null ? lat : 0.0,
+                lon != null ? lon : 0.0,
+                airport.getElevation() != null ? airport.getElevation() : 0.0
         );
     }
 }

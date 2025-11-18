@@ -1,5 +1,7 @@
 package com.vacazarotto.fabrick.demo.asteroids.web;
 
+import com.vacazarotto.fabrick.demo.airports.service.AirportNotFoundException;
+import com.vacazarotto.fabrick.demo.airports.service.StationNotFoundException;
 import com.vacazarotto.fabrick.demo.asteroids.nasa.AsteroidNotFoundException;
 import com.vacazarotto.fabrick.demo.asteroids.nasa.NasaServiceException;
 import com.vacazarotto.fabrick.demo.asteroids.service.InvalidRequestException;
@@ -33,6 +35,20 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleGeneric(Exception ex, ServerWebExchange exchange) {
         return buildError(HttpStatus.INTERNAL_SERVER_ERROR, ex, exchange);
     }
+
+    @ExceptionHandler(StationNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleStationNotFound(StationNotFoundException ex, ServerWebExchange exchange) {
+        return buildError(HttpStatus.NOT_FOUND, ex, exchange);
+    }
+
+    @ExceptionHandler(AirportNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleAirportNotFound(AirportNotFoundException ex,
+                                                               ServerWebExchange exchange) {
+        return buildError(HttpStatus.NOT_FOUND, ex, exchange);
+    }
+
+
+
 
     private ResponseEntity<ErrorResponse> buildError(HttpStatus status, Exception ex, ServerWebExchange exchange) {
         String path = exchange.getRequest().getPath().value();

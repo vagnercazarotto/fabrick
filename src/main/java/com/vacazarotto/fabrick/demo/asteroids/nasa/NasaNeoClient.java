@@ -29,7 +29,13 @@ public class NasaNeoClient {
                     if (ex.getStatusCode() == HttpStatus.NOT_FOUND) {
                         return new AsteroidNotFoundException("Asteroid not found: " + asteroidId, ex);
                     }
-                    return new NasaServiceException("Error calling NASA service", ex);
+
+                    String detail = String.format(
+                            "Error calling NASA service (status=%s, body=%s)",
+                            ex.getStatusCode(),
+                            ex.getResponseBodyAsString()
+                    );
+                    return new NasaServiceException(detail, ex);
                 });
     }
 }

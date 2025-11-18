@@ -1,117 +1,85 @@
 package com.vacazarotto.fabrick.demo.airports.awc;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.List;
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AwcAirportInfoResponse {
 
-    @JsonProperty("features")
-    private List<AwcAirportFeature> features;
+    @JsonProperty("icaoId")
+    private String icaoId;
 
-    public List<AwcAirportFeature> getFeatures() {
-        return features;
+    @JsonProperty("name")
+    private String name;
+
+    @JsonProperty("state")
+    private String state;
+
+    @JsonProperty("country")
+    private String country;
+
+    @JsonProperty("lat")
+    private Double latitude;
+
+    @JsonProperty("lon")
+    private Double longitude;
+
+    @JsonProperty("elevation")
+    private Double elevation;
+
+    public String getIcaoId() {
+        return icaoId;
     }
 
-    public void setFeatures(List<AwcAirportFeature> features) {
-        this.features = features;
+    public void setIcaoId(String icaoId) {
+        this.icaoId = icaoId;
     }
 
-    public static class AwcAirportFeature {
-
-        @JsonProperty("id")
-        private String id;
-
-        @JsonProperty("properties")
-        private Properties properties;
-
-        @JsonProperty("geometry")
-        private Geometry geometry;
-
-        public String getId() {
-            return id;
-        }
-
-        public void setId(String id) {
-            this.id = id;
-        }
-
-        public Properties getProperties() {
-            return properties;
-        }
-
-        public void setProperties(Properties properties) {
-            this.properties = properties;
-        }
-
-        public Geometry getGeometry() {
-            return geometry;
-        }
-
-        public void setGeometry(Geometry geometry) {
-            this.geometry = geometry;
-        }
+    public String getName() {
+        return name;
     }
 
-    public static class Properties {
-
-        @JsonProperty("name")
-        private String name;
-
-        @JsonProperty("state")
-        private String state;
-
-        @JsonProperty("country")
-        private String country;
-
-        @JsonProperty("elev")
-        private Double elevation;
-
-        public String getName() {
-            return name;
-        }
-
-        public void setName(String name) {
-            this.name = name;
-        }
-
-        public String getState() {
-            return state;
-        }
-
-        public void setState(String state) {
-            this.state = state;
-        }
-
-        public String getCountry() {
-            return country;
-        }
-
-        public void setCountry(String country) {
-            this.country = country;
-        }
-
-        public Double getElevation() {
-            return elevation;
-        }
-
-        public void setElevation(Double elevation) {
-            this.elevation = elevation;
-        }
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public static class Geometry {
+    public String getState() {
+        return state;
+    }
 
-        // AWC uses [lon, lat]
-        @JsonProperty("coordinates")
-        private double[] coordinates;
+    public void setState(String state) {
+        this.state = state;
+    }
 
-        public double[] getCoordinates() {
-            return coordinates;
-        }
+    public String getCountry() {
+        return country;
+    }
 
-        public void setCoordinates(double[] coordinates) {
-            this.coordinates = coordinates;
-        }
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public Double getElevation() {
+        return elevation;
+    }
+
+    public void setElevation(Double elevation) {
+        this.elevation = elevation;
     }
 }
